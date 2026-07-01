@@ -2,6 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 import config
 from predict import ToxicCommentPredictor
@@ -20,6 +22,8 @@ app = FastAPI(
     version="1.0"
 )
 
+app.mount("/static", StaticFiles(directory="frontend"), name="static")
+
 # Allow frontend to access API
 app.add_middleware(
     CORSMiddleware,
@@ -37,10 +41,7 @@ class BatchComment(BaseModel):
 
 @app.get("/")
 def home():
-    return {
-        "message": "Hybrid Hinglish Toxic Comment Detection API",
-        "status": "Running"
-    }
+    return FileResponse("frontend/index.html")
 
 
 @app.post("/predict")
