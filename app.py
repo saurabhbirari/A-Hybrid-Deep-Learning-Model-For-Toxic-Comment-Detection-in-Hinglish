@@ -41,7 +41,7 @@ class BatchComment(BaseModel):
 
 @app.get("/")
 def home():
-    return FileResponse("frontend/index.html")
+    return FileResponse("frontend/docs.html")
 
 
 @app.post("/predict")
