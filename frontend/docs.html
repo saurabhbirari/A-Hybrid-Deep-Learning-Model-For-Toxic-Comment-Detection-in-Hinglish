@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Toxie-Shield API</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="docs.css">
+
+</head>
+
+<body>
+
+<div id="progressBar"></div>
+
+<div class="background">
+
+    <div class="gradient one"></div>
+
+    <div class="gradient two"></div>
+
+    <div class="gradient three"></div>
+
+    <canvas id="particles"></canvas>
+
+</div>
+
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-box">
+
+            <i class="ri-cpu-line"></i>
+
+        </div>
+
+        <span>
+
+            Toxie-Shield <b>API</b>
+
+        </span>
+
+    </div>
+
+
+    <ul>
+
+        <li><a href="#home">Home</a></li>
+
+        <li><a href="#endpoints">Endpoints</a></li>
+
+        <li><a href="#guides">Guides</a></li>
+
+        <li><a href="#examples">Examples</a></li>
+
+        <li><a href="#faq">FAQ</a></li>
+
+    </ul>
+
+
+    <a class="swagger-btn" href="/docs" target="_blank">
+
+        Swagger UI
+
+        <i class="ri-arrow-right-up-line"></i>
+
+    </a>
+
+</nav>
+
+
+
+<div class="container">
+
+
+
+<aside class="sidebar">
+
+<h4>GET STARTED</h4>
+
+<a class="active">
+
+<i class="ri-home-line"></i>
+
+Introduction
+
+</a>
+
+<a>
+
+<i class="ri-flashlight-line"></i>
+
+Quick Start
+
+</a>
+
+<a>
+
+<i class="ri-lock-line"></i>
+
+Authentication
+
+</a>
+
+<a>
+
+<i class="ri-links-line"></i>
+
+Base URL
+
+</a>
+
+<hr>
+
+<h4>ENDPOINTS</h4>
+
+<a>
+
+<span class="method post">
+
+POST
+
+</span>
+
+/predict
+
+</a>
+
+<a>
+
+<span class="method post">
+
+POST
+
+</span>
+
+/predict/batch
+
+</a>
+
+<a>
+
+<span class="method get">
+
+GET
+
+</span>
+
+/
+
+</a>
+
+<hr>
+
+<h4>EXAMPLES</h4>
+
+<a>Python</a>
+
+<a>JavaScript</a>
+
+<a>NodeJS</a>
+
+<a>cURL</a>
+
+<a>CSV Dataset</a>
+
+<hr>
+
+<h4>RESOURCES</h4>
+
+<a>Response Fields</a>
+
+<a>Rate Limiting</a>
+
+<a>FAQ</a>
+
+<a>GitHub</a>
+
+</aside>
+
+
+
+<main>
+
+<section class="hero">
+
+<div class="hero-left">
+
+    
+<p class="tag">
+
+AI POWERED
+
+</p>
+
+<h1>
+
+Hybrid Hinglish
+
+<span>
+
+Toxic Comment
+
+</span>
+
+Detection API
+
+</h1>
+
+<p class="subtitle">
+
+Real-time toxicity detection API powered by a Hybrid Deep Learning architecture
+consisting of CNN + BiLSTM + BiGRU + Dual Attention.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#playground" class="primary">
+    Get Started
+    <i class="ri-rocket-line"></i>
+</a>
+
+<a href="#endpoints" class="secondary">
+    View Endpoints
+</a>
+
+</div>
+
+<div class="base-url">
+
+<label>
+
+Base URL
+
+</label>
+
+<div>
+
+https://toxic-hinglish.onrender.com
+
+<i class="ri-file-copy-line"></i>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+    <div class="stat">
+        <h2>18K+</h2>
+        <p>Training Samples</p>
+    </div>
+
+    <div class="stat">
+        <h2>78.7%</h2>
+        <p>Accuracy</p>
+    </div>
+
+    <div class="stat">
+        <h2>2</h2>
+        <p>API Endpoints</p>
+    </div>
+
+    <div class="stat">
+        <h2>99.9%</h2>
+        <p>Availability</p>
+    </div>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="brain-card">
+
+<div class="core">
+
+<div class="shield">
+
+<i class="ri-shield-check-fill"></i>
+
+</div>
+
+<h3 id="typingText"></h3>
+
+</div>
+
+<div class="orbit orbit1"></div>
+
+<div class="orbit orbit2"></div>
+
+<div class="orbit orbit3"></div>
+
+<div class="node n1"></div>
+<div class="node n2"></div>
+<div class="node n3"></div>
+<div class="node n4"></div>
+<div class="node n5"></div>
+<div class="node n6"></div>
+
+</div>
+
+<div class="brain-glow"></div>
+
+<div class="brain">
+
+<svg class="brain-svg"
+viewBox="0 0 500 500">
+
+<defs>
+
+<linearGradient id="grad"
+x1="0%"
+y1="0%"
+x2="100%"
+y2="100%">
+
+<stop offset="0%" stop-color="#8B5CF6"/>
+
+<stop offset="100%" stop-color="#06B6D4"/>
+
+</linearGradient>
+
+</defs>
+
+<circle cx="250"
+cy="250"
+r="120"
+stroke="url(#grad)"
+stroke-width="3"
+fill="none"/>
+
+<circle cx="250"
+cy="130"
+r="8"
+fill="#06B6D4"/>
+
+<circle cx="170"
+cy="190"
+r="8"
+fill="#8B5CF6"/>
+
+<circle cx="330"
+cy="190"
+r="8"
+fill="#8B5CF6"/>
+
+<circle cx="180"
+cy="300"
+r="8"
+fill="#06B6D4"/>
+
+<circle cx="320"
+cy="300"
+r="8"
+fill="#06B6D4"/>
+
+<circle cx="250"
+cy="370"
+r="8"
+fill="#8B5CF6"/>
+
+<line x1="250"
+y1="130"
+x2="170"
+y2="190"
+stroke="url(#grad)"
+stroke-width="3"/>
+
+<line x1="250"
+y1="130"
+x2="330"
+y2="190"
+stroke="url(#grad)"
+stroke-width="3"/>
+
+<line x1="170"
+y1="190"
+x2="180"
+y2="300"
+stroke="url(#grad)"
+stroke-width="3"/>
+
+<line x1="330"
+y1="190"
+x2="320"
+y2="300"
+stroke="url(#grad)"
+stroke-width="3"/>
+
+<line x1="180"
+y1="300"
+x2="250"
+y2="370"
+stroke="url(#grad)"
+stroke-width="3"/>
+
+<line x1="320"
+y1="300"
+x2="250"
+y2="370"
+stroke="url(#grad)"
+stroke-width="3"/>
+
+</svg>
+
+</div>
+
+<div class="rings"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="features" id="features">
+
+    <div class="section-title">
+
+        <p>WHY OUR API</p>
+
+        <h2>Designed for Modern AI Applications</h2>
+
+        <span>
+            Built specifically for Hinglish toxicity detection with deep learning,
+            high accuracy and production-ready REST APIs.
+        </span>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="ri-brain-line"></i>
+            </div>
+
+            <h3>Hybrid Deep Learning</h3>
+
+            <p>
+                Multi-Scale CNN + BiLSTM + BiGRU + Dual Attention architecture
+                designed for Hinglish comments.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="ri-speed-up-line"></i>
+            </div>
+
+            <h3>Real-Time Prediction</h3>
+
+            <p>
+                Predict toxicity in milliseconds using an optimized inference
+                pipeline.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="ri-stack-line"></i>
+            </div>
+
+            <h3>Batch Prediction</h3>
+
+            <p>
+                Process hundreds of comments using a single REST request for
+                maximum efficiency.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="ri-database-2-line"></i>
+            </div>
+
+            <h3>18K+ Training Samples</h3>
+
+            <p>
+                Trained on balanced Hinglish datasets collected from multiple
+                social media platforms.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="ri-lock-star-line"></i>
+            </div>
+
+            <h3>REST API</h3>
+
+            <p>
+                Easily integrate using Python, JavaScript, NodeJS,
+                cURL or any programming language.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="ri-flashlight-line"></i>
+            </div>
+
+            <h3>Production Ready</h3>
+
+            <p>
+                Hosted on Render with OpenAPI documentation and scalable API
+                endpoints.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="endpoint-section" id="endpoints">
+
+<div class="section-title">
+
+<p>REST API</p>
+
+<h2>API Endpoints</h2>
+
+<span>
+Simple REST APIs for single and batch toxicity prediction.
+</span>
+
+</div>
+
+<div class="endpoint-grid">
+
+<!-- Predict -->
+
+<div class="endpoint-card">
+
+<div class="endpoint-header">
+
+<span class="badge post">POST</span>
+
+<h3>/predict</h3>
+
+</div>
+
+<p>
+
+Predict toxicity for a single Hinglish comment.
+
+</p>
+
+<div class="endpoint-buttons">
+
+<button class="endpoint-btn copy-endpoint"
+data-copy="/predict">
+
+Copy Endpoint
+
+</button>
+
+<a href="/docs" target="_blank">
+
+<button class="endpoint-btn">
+
+Swagger Docs
+
+</button>
+
+</a>
+
+</div>
+
+<div class="code-block">
+
+<pre><code>{
+"text":"Tu bahut acha hai"
+}</code></pre>
+
+</div>
+
+</div>
+
+<!-- Batch -->
+
+<div class="endpoint-card">
+
+<div class="endpoint-header">
+
+<span class="badge post">POST</span>
+
+<h3>/predict/batch</h3>
+
+</div>
+
+<p>
+
+Predict toxicity for multiple comments in one request.
+
+</p>
+
+<div class="endpoint-buttons">
+
+<button class="endpoint-btn copy-endpoint"
+data-copy="/predict/batch">
+
+Copy Endpoint
+
+</button>
+
+<a href="/docs" target="_blank">
+
+<button class="endpoint-btn">
+
+Swagger Docs
+
+</button>
+
+</a>
+
+</div>
+
+<div class="code-block">
+
+<pre><code>{
+"comments":[
+
+"Tu pagal hai",
+
+"Good Morning",
+
+"Awesome work"
+
+]
+
+}</code></pre>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="code-section" id="examples">
+
+    <div class="section-title">
+
+        <p>EXAMPLES</p>
+
+        <h2>Integrate in Minutes</h2>
+
+        <span>
+            Use your favorite programming language to connect with our API.
+        </span>
+
+    </div>
+
+    <div class="code-container">
+
+        <div class="code-tabs">
+
+            <button class="tab active" data-tab="python">Python</button>
+
+            <button class="tab" data-tab="javascript">JavaScript</button>
+
+            <button class="tab" data-tab="curl">cURL</button>
+
+            <button class="tab" data-tab="response">Response</button>
+
+        </div>
+
+        <div class="code-header">
+
+            <span id="codeTitle">Python Example</span>
+
+            <button id="copyCode">
+                <i class="ri-file-copy-line"></i> Copy
+            </button>
+
+        </div>
+
+        <pre id="codeBlock"><code></code></pre>
+
+    </div>
+
+</section>
+
+<section class="architecture" id="architecture">
+
+    <div class="section-title">
+
+        <p>HYBRID MODEL</p>
+
+        <h2>How Prediction Works</h2>
+
+        <span>
+            Every prediction passes through a multi-stage deep learning pipeline
+            optimized for Hinglish toxicity detection.
+        </span>
+
+    </div>
+
+    <div class="pipeline">
+
+        <div class="step">
+            <div class="step-icon">
+                <i class="ri-chat-3-line"></i>
+            </div>
+
+            <h3>Input</h3>
+
+            <p>User submits Hinglish comment.</p>
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="step">
+
+            <div class="step-icon">
+                <i class="ri-filter-line"></i>
+            </div>
+
+            <h3>Cleaning</h3>
+
+            <p>Emoji, URLs and noise removed.</p>
+
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="step">
+
+            <div class="step-icon">
+                <i class="ri-database-2-line"></i>
+            </div>
+
+            <h3>Tokenizer</h3>
+
+            <p>Text converted into padded sequences.</p>
+
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="step">
+
+            <div class="step-icon">
+                <i class="ri-brain-line"></i>
+            </div>
+
+            <h3>Hybrid DL</h3>
+
+            <p>CNN + BiLSTM + BiGRU + Attention</p>
+
+        </div>
+
+        <div class="connector"></div>
+
+        <div class="step">
+
+            <div class="step-icon">
+                <i class="ri-shield-check-line"></i>
+            </div>
+
+            <h3>Prediction</h3>
+
+            <p>Toxic / Non-Toxic with confidence.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="dashboard" id="performance">
+
+    <div class="section-title">
+
+        <p>MODEL PERFORMANCE</p>
+
+        <h2>Research Dashboard</h2>
+
+        <span>
+            Performance metrics and training configuration of the proposed hybrid model.
+        </span>
+
+    </div>
+
+    <div class="metric-grid">
+
+        <div class="metric-card">
+            <h3>Accuracy</h3>
+            <h1>78.72%</h1>
+            <div class="progress"><span style="width:78.72%"></span></div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Precision</h3>
+            <h1>82.80%</h1>
+            <div class="progress"><span style="width:82.8%"></span></div>
+        </div>
+
+        <div class="metric-card">
+            <h3>Recall</h3>
+            <h1>72.50%</h1>
+            <div class="progress"><span style="width:72.5%"></span></div>
+        </div>
+
+        <div class="metric-card">
+            <h3>F1 Score</h3>
+            <h1>77.31%</h1>
+            <div class="progress"><span style="width:77.31%"></span></div>
+        </div>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+
+            <h3>Dataset</h3>
+
+            <ul>
+
+                <li>18,000 Hinglish comments</li>
+
+                <li>Balanced toxic/non-toxic</li>
+
+                <li>Romanized Hindi</li>
+
+                <li>Social media corpus</li>
+
+            </ul>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>Embedding</h3>
+
+            <ul>
+
+                <li>HingFT FastText</li>
+
+                <li>300 Dimensions</li>
+
+                <li>22K Vocabulary</li>
+
+                <li>Fine Tuned</li>
+
+            </ul>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3>Architecture</h3>
+
+            <ul>
+
+                <li>Multi-Scale CNN</li>
+
+                <li>BiLSTM</li>
+
+                <li>BiGRU</li>
+
+                <li>Dual Attention</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="playground" id="playground">
+
+<div class="section-title">
+
+<p>LIVE DEMO</p>
+
+<h2>Try the API</h2>
+
+<span>
+
+Send a real request to the deployed API.
+
+</span>
+
+</div>
+
+<div class="playground-card">
+
+<textarea
+id="playInput"
+placeholder="Example:
+Tu bahut acha dost hai...
+"></textarea>
+
+<button id="predictBtn">
+
+<i class="ri-send-plane-fill"></i>
+
+Analyze Comment
+
+</button>
+
+<div id="predictionBox">
+
+<div class="prediction-label">
+
+Prediction
+
+</div>
+
+<h2 id="playPrediction">
+
+-
+
+</h2>
+
+<div class="prediction-score">
+
+Confidence
+
+</div>
+
+<div class="confidence-bar">
+
+<div id="confidenceFill"></div>
+
+</div>
+
+<div id="confidenceValue">
+
+0%
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+<footer>
+
+<h2>
+
+ToxicHinglish API
+
+</h2>
+
+<p>
+
+Develped By Saurabh Birari & Built with ❤️ using FastAPI, TensorFlow and Hybrid Deep Learning.
+
+</p>
+
+<div class="footer-links">
+
+<a href="/docs">
+
+Swagger
+
+</a>
+
+<a href="https://github.com/YOUR_GITHUB">
+
+GitHub
+
+</a>
+
+<a href="#">
+
+API
+
+</a>
+
+</div>
+
+</footer>
+
+<div class="noise"></div>
+<script src="docs.js"></script>
+
+</body>
+
+</html>
