@@ -1,0 +1,94 @@
+body{
+    background: linear-gradient(135deg,#0f172a,#1e3a8a);
+    min-height:100vh;
+    font-family: "Segoe UI",sans-serif;
+}
+
+.container{
+    max-width:900px;
+    margin-top:50px;
+}
+
+.card{
+
+    border:none;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    background:white;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+
+}
+
+h1{
+
+    font-weight:bold;
+
+}
+
+textarea{
+
+    resize:none;
+
+    font-size:18px;
+
+    border-radius:12px;
+
+}
+
+button{
+
+    height:55px;
+
+    font-size:20px;
+
+    border-radius:12px;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.progress{
+
+    height:28px;
+
+    border-radius:20px;
+
+}
+
+.progress-bar{
+
+    font-size:16px;
+
+    font-weight:bold;
+
+}
+
+#prediction{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+}
+
+.footer{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    color:gray;
+
+    font-size:14px;
+
+}
